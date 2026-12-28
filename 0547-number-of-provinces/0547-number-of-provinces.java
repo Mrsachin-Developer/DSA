@@ -1,12 +1,31 @@
 class Solution {
 
+    /*
     public void dfs(int node, int[][] isConnected, boolean[] visited) {
-
+    
         visited[node] = true;
-
         for (int j = 0; j < isConnected.length; j++) {
             if (isConnected[node][j] == 1 && !visited[j]) {
                 dfs(j, isConnected, visited);
+            }
+        }
+    }
+    
+    */
+
+    public void bfs(int node, int[][] isConnected, boolean[] visited) {
+
+        Queue<Integer> q = new LinkedList<>();
+        visited[node] = true;
+        q.offer(node);
+
+        while (!q.isEmpty()) {
+            int curr = q.poll();
+            for (int i = 0; i < isConnected.length; i++) {
+                if (isConnected[curr][i] == 1 && !visited[i]) {
+                    visited[i] = true;
+                    q.offer(i);
+                }
             }
         }
     }
@@ -20,7 +39,7 @@ class Solution {
         for (int i = 0; i < n; i++) {
             if (!visited[i]) {
                 province++;
-                dfs(i, isConnected, visited);
+                bfs(i, isConnected, visited);
             }
         }
         return province;
