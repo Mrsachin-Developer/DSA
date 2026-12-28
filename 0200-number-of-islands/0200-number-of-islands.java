@@ -1,75 +1,58 @@
 class Pair {
-    int first;
-    int second;
+    int row;
+    int col;
 
-    public Pair(int first, int second) {
-        this.first = first;
-        this.second = second;
+    Pair(int row, int col) {
+        this.row = row;
+        this.col = col;
     }
 }
 
 class Solution {
 
-    public void bfs(int ro, int co, int[][] vis, char[][] grid) {
-
-        vis[ro][co] = 1;
-
-        int n = grid.length;
-        int m = grid[0].length;
-
+    public void bfs(int r, int c, char[][] grid, boolean[][] visited) {
         Queue<Pair> q = new LinkedList<>();
-        q.add(new Pair(ro, co));
-
-        int[] delrow = {-1, 0, 1, 0};
-        int[] delcol = {0, 1, 0, -1};
-
+        visited[r][c] = true;
+        q.offer(new Pair(r, c));
+        int[] delRow = { -1, 1, 0, 0 };
+        int[] delCol = { 0, 0, -1, 1 };
         while (!q.isEmpty()) {
-
-            int row = q.peek().first;
-            int col = q.peek().second;
-
-            q.remove();
-
+            Pair node = q.poll();
             for (int i = 0; i < 4; i++) {
 
-                int nrow = row + delrow[i];
-                int ncol = col + delcol[i];
+                int nr = node.row + delRow[i];
+                int nc = node.col + delCol[i];
 
-                if (nrow >= 0 && nrow < n &&
-                    ncol >= 0 && ncol < m &&
-                    grid[nrow][ncol] == '1' &&
-                    vis[nrow][ncol] == 0) {
+                if ((nr >= 0 && nr < grid.length) && (nc >= 0 && nc < grid[0].length) && grid[nr][nc] == '1'
+                        && !visited[nr][nc]) {
 
-                    vis[nrow][ncol] = 1;
-                    q.add(new Pair(nrow, ncol));
+                    visited[nr][nc] = true;
+                    q.offer(new Pair(nr, nc));
                 }
+
             }
         }
     }
 
     public int numIslands(char[][] grid) {
+        int row = grid.length;
+        int col = grid[0].length;
 
-        int n = grid.length;
-        int m = grid[0].length;
+        int numof = 0;
+        boolean[][] visited = new boolean[row][col];
 
-        int[][] vis = new int[n][m];
+        for (int i = 0; i < row; i++) {
+            for (int j = 0; j < col; j++) {
 
-        int cnt = 0;
+                if (!visited[i][j] && grid[i][j] == '1') {
+                    numof++;
 
-        for (int row = 0; row < n; row++) {
-
-            for (int col = 0; col < m; col++) {
-
-                if (vis[row][col] == 0 &&
-                    grid[row][col] == '1') {
-
-                    cnt++;
-
-                    bfs(row, col, vis, grid);
+                    bfs(i, j, grid, visited);
                 }
+
             }
         }
+        return numof;
 
-        return cnt;
     }
 }
