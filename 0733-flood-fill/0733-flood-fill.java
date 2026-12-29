@@ -1,3 +1,6 @@
+// first check if the starting is same as the color they are providing if same no need to change 
+// then i have find the cells that match the original color of the starting cell that means i have to store the original color .. to compare 
+// perform bfs 
 class Pair {
     int row;
     int col;
