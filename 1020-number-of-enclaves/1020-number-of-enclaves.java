@@ -1,46 +1,44 @@
 class Pair {
-    int first;
-    int second;
 
-    Pair(int first, int second) {
-        this.first = first;
-        this.second = second;
+    int row;
+    int col;
+
+    Pair(int r, int c) {
+        this.row = r;
+        this.col = c;
     }
 }
 
 class Solution {
     public int numEnclaves(int[][] grid) {
+        int r = grid.length;
+        int c = grid[0].length;
 
-        int n = grid.length;
-        int m = grid[0].length;
-        int[][] visit = new int[n][m];
         Queue<Pair> q = new LinkedList<>();
+        int visited[][] = new int[r][c];
 
-        /// first row and last row
-        for (int j = 0; j < m; j++) {
+        for (int i = 0; i < c; i++) {
 
-            if (grid[0][j] == 1 && visit[0][j] == 0) {
-                q.add(new Pair(0, j));
-                visit[0][j] = 1;
+            if (grid[0][i] == 1 && visited[0][i] == 0) {
+                q.offer(new Pair(0, i));
+                visited[0][i] = 1;
+
             }
-
-            if (grid[n - 1][j] == 1 && visit[n - 1][j] == 0) {
-                q.add(new Pair(n - 1, j));
-                visit[n - 1][j] = 1;
+            if (grid[r - 1][i] == 1 && visited[r - 1][i] == 0) {
+                q.add(new Pair(r - 1, i));
+                visited[r - 1][i] = 1;
             }
         }
 
-        /// first col and last col
-        for (int i = 0; i < n; i++) {
-            if (grid[i][0] == 1 && visit[i][0] == 0) {
-                q.add(new Pair(i, 0));
-                visit[i][0] = 1;
-
+        for (int j = 0; j < r; j++) {
+            if (grid[j][0] == 1 && visited[j][0] == 0) {
+                visited[j][0] = 1;
+                q.offer(new Pair(j, 0));
             }
-            if (grid[i][m - 1] == 1 && visit[i][m - 1] == 0) {
-                q.add(new Pair(i, m - 1));
-                visit[i][m - 1] = 1;
 
+            if (grid[j][c-1] == 1 && visited[j][c-1] ==0) {
+                visited[j][c-1] = 1;
+                q.offer(new Pair(j, c-1));
             }
         }
 
@@ -48,30 +46,34 @@ class Solution {
         int[] dcol = { 0, 1, 0, -1 };
 
         while (!q.isEmpty()) {
-            int r = q.peek().first;
-            int c = q.peek().second;
-            q.remove();
+
+            Pair node = q.poll();
+            int row = node.row;
+            int col = node.col;
 
             for (int i = 0; i < 4; i++) {
-                int nrow = r + drow[i];
-                int ncol = c + dcol[i];
+                int nr = row + drow[i];
+                int nc = col + dcol[i];
 
-                if (nrow < n && nrow >= 0 && ncol < m && ncol >= 0 && visit[nrow][ncol] == 0 && grid[nrow][ncol] == 1) {
-                    q.add(new Pair(nrow, ncol));
-                    visit[nrow][ncol] = 1;
+                if (nr < r && nr >= 0 && nc < c && nc >= 0 && visited[nr][nc] == 0 && grid[nr][nc] == 1) {
+                    q.offer(new Pair(nr, nc));
+
+                    visited[nr][nc] = 1;
                 }
             }
         }
+
         int cnt = 0;
 
-        for (int i = 0; i < n; i++) {
-            for (int j = 0; j < m; j++) {
-                if (grid[i][j] == 1 && visit[i][j] == 0) {
+        for (int i = 0; i < r; i++) {
+            for (int j = 0; j < c; j++) {
+
+                if (grid[i][j] == 1 && visited[i][j] == 0) {
                     cnt++;
                 }
             }
         }
         return cnt;
-
     }
+
 }
